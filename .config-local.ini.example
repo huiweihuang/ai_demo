@@ -1,0 +1,79 @@
+[server]
+name = ai_demo
+version = local
+env = local
+protocol = http
+port = 8080
+
+[log]
+output = stdout
+level = info
+formatter = text
+disable_colors = true
+
+[ai_demo]
+web_dir = ./web
+workers = 2
+llm_base_url =
+llm_model =
+llm_retries = 2
+llm_retry_backoff = 100ms
+request_timeout = 60s
+retrieval_timeout = 300ms
+retrieval_concurrency = 3
+retrieval_failure_threshold = 3
+retrieval_circuit_cooldown = 5s
+memory_max_turns = 6
+memory_max_tokens = 1800
+session_ttl = 24h
+rerank_timeout = 500ms
+trace_buffer = 500
+
+[ai_demo.limits]
+chat_qps = 5
+chat_burst = 10
+jobs_qps = 2
+jobs_burst = 5
+eval_qps = 1
+eval_burst = 2
+default_qps = 20
+default_burst = 40
+max_pending_jobs = 1000
+max_jobs_per_user = 50
+
+[ai_demo.circuit]
+llm_failure_threshold = 5
+llm_cooldown = 10s
+
+[ai_demo.search]
+tokenizer = gse
+search_mode = hybrid
+bm25_k1 = 1.2
+bm25_b = 0.75
+bm25_top_k = 20
+vector_top_k = 20
+fusion_top_k = 8
+rrf_k = 60
+hybrid_alpha = 0.5
+embedding_enabled = true
+embedding_base_url =
+embedding_model =
+embedding_dimensions = 1536
+vector_store = memory
+vector_min_score = 0.2
+
+# Optional PostgreSQL repository:
+# [postgres]
+# type = postgres
+# host = 127.0.0.1
+# port = 5432
+# user = ai_demo
+# database = ai_demo
+# max_idle_conns = 2
+# max_open_conns = 10
+
+# Optional Redis session memory:
+# [redis]
+# host = 127.0.0.1
+# port = 6379
+# database = 0

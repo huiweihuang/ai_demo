@@ -1,0 +1,9 @@
+.gocache/
+ai_demo
+server
+.env
+.config-local.ini
+.idea/
+docs/
+AGENTS.md
+agents/
