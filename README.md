@@ -1,5 +1,7 @@
 # ai_demo
 
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 A public, runnable Go demo for AI application backends.
 It shows architecture patterns for an AI learning product without copying proprietary company code or data.
 
@@ -54,7 +56,7 @@ flowchart LR
 ## Quick start
 
 ```bash
-cd /Users/wayne/Documents/go_project/source/ai_demo
+cd ai_demo
 cp .config-local.ini.example .config-local.ini
 go run . server -e false -r ./.config-local.ini
 ```
@@ -276,7 +278,6 @@ internal/jobs       Idempotent async jobs with retries and trace ids
 internal/eval       Evaluation cases and production metrics
 third/llm           provider factory + traced OpenAI-compatible HTTP client
 web                 Browser demo
-docs                Public case study and interview notes
 ```
 
 ## Production hardening
